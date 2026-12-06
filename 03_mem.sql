@@ -218,6 +218,6 @@ is_active boolean not null default True
 )engine=InnoDB;
 
 create table clinical_form (
-form_type_id bigint unsigned auto_increment primary key,
+form_id bigint unsigned auto_increment primary key,
 form_name varchar(120) not null unique, form_description text
 )engine=InnoDB;
