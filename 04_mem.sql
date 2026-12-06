@@ -120,7 +120,7 @@ CREATE TABLE imaging_catalogue (
 CREATE TABLE imaging_order (
     imaging_order_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     order_id BIGINT UNSIGNED NOT NULL UNIQUE,
-    order_type varchar(12) not null unique,
+    order_type varchar(12) not null ,
     imaging_catalogue_id BIGINT UNSIGNED NOT NULL,
     scheduled_at DATETIME,
     report_text longtext,

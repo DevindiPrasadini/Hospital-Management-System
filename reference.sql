@@ -36,3 +36,6 @@ unit_code varchar(20) not null unique,
 unit_name varchar(80) not null
 )engine=InnoDB;
 
+alter table language
+modify iso_code varchar(8) not null,
+add column language_name varchar(80) null after iso_code;
