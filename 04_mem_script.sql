@@ -199,3 +199,5 @@ CREATE TABLE pharmacy_dispense (
     CONSTRAINT fk_pd_emp FOREIGN KEY (dispensed_by) REFERENCES employee(employee_id),
     CHECK (quantity_dispensed >= 0)
 ) ENGINE=InnoDB;
+
+alter table prescription rename column rout_ide to route_id;
