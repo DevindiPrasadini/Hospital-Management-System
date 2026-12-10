@@ -39,6 +39,12 @@ bed_assignment_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  key ix_ba_bed_from (bed_id, assigned_from)
  ) ENGINE=InnoDB;
  
+ create table clinical_note_type (
+note_type_id bigint unsigned auto_increment primary key,
+note_type_name varchar(100) not null unique,
+is_active boolean not null default True
+)engine=InnoDB;
+ 
 CREATE TABLE clinical_note (
 note_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  encounter_id BIGINT UNSIGNED NOT NULL,
@@ -64,6 +70,11 @@ amendment_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  CONSTRAINT fk_amend_note FOREIGN KEY(note_id) REFERENCES clinical_note(note_id),
  CONSTRAINT fk_amend_user FOREIGN KEY(amended_by) REFERENCES user_account(user_id)
  ) ENGINE=InnoDB;
+
+create table clinical_form (
+form_id bigint unsigned auto_increment primary key,
+form_name varchar(120) not null unique, form_description text
+)engine=InnoDB;
  
 CREATE TABLE clinical_form_response (
 response_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -210,14 +221,3 @@ fluid_balance_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
  CONSTRAINT fk_fb_emp FOREIGN KEY(recorded_by) REFERENCES employee(employee_id),
  CHECK(intake_ml>=0 AND output_ml>=0)
  ) ENGINE=InnoDB;
-
-create table clinical_note_type (
-note_type_id bigint unsigned auto_increment primary key,
-note_type_name varchar(100) not null unique,
-is_active boolean not null default True
-)engine=InnoDB;
-
-create table clinical_form (
-form_id bigint unsigned auto_increment primary key,
-form_name varchar(120) not null unique, form_description text
-)engine=InnoDB;
